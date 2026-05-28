@@ -1,0 +1,33 @@
+[package]
+name = "kvm-mpp"
+version = "0.1.0"
+edition = "2021"
+authors = ["KVM project <https://github.com/qiurui144/KVM>"]
+description = "Safe Rust wrapper around Rockchip MPP for H.264/H.265 hardware encode on RK3588"
+license = "Apache-2.0"
+repository = "https://github.com/qiurui144/kvm-mpp-sdk"
+readme = "README.md"
+keywords = ["rockchip", "rk3588", "h264", "video", "encoder"]
+categories = ["multimedia::video", "hardware-support"]
+
+[lib]
+name = "kvm_mpp"
+path = "src/lib.rs"
+
+[dependencies]
+thiserror = "1.0"
+libc = "0.2"
+
+[build-dependencies]
+pkg-config = "0.3"
+bindgen = { version = "0.69", optional = true }
+
+[features]
+default = []
+# Regenerate FFI bindings from system headers at build time. Off by default
+# so consumers don't need libclang installed; the prebuilt ffi.rs is good
+# enough for RK3588 BSP MPP 1.0.x. Turn this on if you target a custom MPP fork.
+regen-bindings = ["bindgen"]
+
+[package.metadata.docs.rs]
+all-features = true
